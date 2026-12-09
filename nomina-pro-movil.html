@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Nómina Pro Móvil</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e;--accent2:#115e59;--gold:#b45309;--red:#dc2626;--blue:#1d4ed8;--radius:18px;--bottom:72px}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--accent:#2dd4bf;--accent2:#5eead4}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}
+button,select,input{font:inherit;min-height:48px}button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 8px}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:12px}
+.hero h1{margin:0;font-size:28px;line-height:1.05}.hero p{opacity:.92;margin:8px 0 0;line-height:1.45}
+.pill{display:inline-block;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.big{font-size:26px;font-weight:900;line-height:1}.label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.mut{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)} .row:last-child{border:0}
+.view{display:none}.view.on{display:block}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-weight:800;padding:12px}.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.seg3 button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-weight:800;padding:12px}.seg3 button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:900;padding:14px;margin-top:14px}.btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{background:none;border:0;color:var(--muted);font-weight:800;font-size:12px;padding:10px 4px 8px;min-height:60px}nav button span{display:block;font-size:22px;line-height:1}nav button.on{color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;font-size:11px;font-weight:900;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:.92;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:5px;font-size:13px;font-weight:800;position:relative;text-align:left;min-height:52px}
+.day small{display:block;font-size:9px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden}
+.day.fest{background:#fef2f2;border-color:#fecaca}.day.we{background:#fffbeb}.day.sel{outline:3px solid var(--accent)} .day.empty{visibility:hidden}
+@media(prefers-color-scheme:dark){.day.fest{background:#2a1215}.day.we{background:#241a08}}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 12px;font-weight:800;min-height:44px}.chip.on{background:var(--accent);color:#fff}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:800;min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:16px;right:16px;bottom:96px;background:#0f172a;color:#fff;padding:13px;border-radius:12px;text-align:center;font-weight:800;display:none;z-index:30}
+.up{border:2px dashed var(--accent);border-radius:14px;padding:18px 14px;text-align:center;background:var(--card)}
+.up .big2{font-size:34px;line-height:1}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.nom{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.nom img{width:100%;height:132px;object-fit:cover;display:block;background:#e2e8f0}
+.nom .inf{padding:9px 10px 11px}
+.nom .inf b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nom .inf span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.nom button{width:100%;margin-top:9px;border:1.5px solid var(--line);background:var(--card);color:var(--red);border-radius:10px;font-weight:800;min-height:44px}
+#visor{position:fixed;inset:0;background:rgba(2,6,23,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#visor img{max-width:100%;max-height:88vh;border-radius:12px}
+#visor p{position:absolute;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 22px);left:0;right:0;text-align:center;color:#fff;font-weight:800;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- INICIO -->
+<section id="v-home" class="view on">
+  <div class="hero"><span class="pill" id="heroPill">Hola, Ruben · Revisor/a de Sistemas (CRA)</span><h1 id="netHero">—</h1><p id="heroSub">Neto estimado en un mes normal, con tu perfil de Revisor/a de Sistemas en CRA y 1 quinquenio.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="label">Bruto al mes</div><div class="big" id="hBrutoMes">—</div><div class="mut" id="hPagasTxt">14 pagas al año</div></div>
+    <div class="card"><div class="label">Bruto al año</div><div class="big" id="hBrutoAno">—</div><div class="mut" id="hExtraTxt">Con las 2 extras</div></div>
+    <div class="card"><div class="label">Cada paga</div><div class="big" id="hExtra">—</div><div class="mut" id="hCadaTxt">Importe de cada una de las 14 pagas</div></div>
+    <div class="card"><div class="label">Hora extra</div><div class="big" id="hHoraExtra">—</div><div class="mut">Precio convenio</div></div>
+  </div>
+  <div class="card"><h2 style="margin:0 0 6px">Tu nómina, de un vistazo</h2>
+    <div class="row"><span>Salario base</span><b id="rBase"></b></div>
+    <div class="row"><span id="rAntLbl">Antigüedad · 1 quinquenio</span><b id="rAnt"></b></div>
+    <div class="row"><span>Plus transporte</span><b id="rTrans"></b></div>
+    <div class="row"><span>Plus vestuario</span><b id="rVest"></b></div>
+    <div class="row"><span>Número de pagas</span><b id="rPagas">14 al año</b></div>
+    <div class="row"><span>Nocturnidad 22:00–06:00</span><b id="rNoct">1,33 €/h</b></div>
+    <div class="row"><span>Sábado, domingo y festivo</span><b>1,02 €/h</b></div>
+    <div class="row"><span>Nochebuena / Nochevieja</span><b>83,48 €</b></div>
+  </div>
+  <button class="btn" onclick="go('calc')">Calcular otra nómina →</button>
+  <button class="btn sec" onclick="go('turnos')">Ver mi calendario de turnos →</button>
+  <button class="btn sec" onclick="goPerfil()">Actualizar mi perfil →</button>
+  <button class="btn sec" onclick="goNominas()">Subir foto de mi nómina →</button>
+</section>
+
+<!-- CALC -->
+<section id="v-calc" class="view">
+  <h1>Calculadora</h1><p class="mut">Pensada para el dedo: cambia un dato y el resultado se actualiza al momento.</p>
+  <div class="card">
+    <label>Modo</label><div class="seg"><button id="mBruto" class="on" onclick="setModo('bruto')">Desde el bruto</button><button id="mNeto" onclick="setModo('neto')">Desde el neto</button></div>
+    <label>Número de pagas al año</label>
+    <div class="seg3"><button id="pg12" onclick="setPagas(12)">12 pagas</button><button id="pg13" onclick="setPagas(13)">13 pagas</button><button id="pg14" class="on" onclick="setPagas(14)">14 pagas</button></div>
+    <p class="mut" id="pagasInfo" style="margin:8px 0 0">14 pagas: 12 mensualidades + 2 pagas extra. El bruto anual no cambia, se reparte entre más o menos pagas.</p>
+    <label id="lblImporte">Salario base anual (€)</label><input id="importe" type="number" inputmode="decimal" value="19420.44" oninput="calc()">
+    <label>Categoría del convenio</label><select id="cat" onchange="applyCat()"></select>
+    <label>Quinquenios de antigüedad</label><input id="quin" type="number" min="0" max="10" value="1" oninput="applyCat(false)">
+    <label>Ejercicio</label><select id="ejer" onchange="calc()"><option>2026</option><option>2025</option></select>
+    <label>Pluses fijos al mes (€) · transporte + vestuario</label><input id="plus" type="number" inputmode="decimal" value="228.48" oninput="calc()">
+    <label>Pluses de turnos al mes (€)</label><input id="plusTurnos" type="number" inputmode="decimal" value="0" oninput="calc()">
+    <label>Horas extra al mes</label><input id="heMes" type="number" inputmode="decimal" value="0" oninput="calc()">
+    <label>Hijos</label><input id="hijos" type="number" min="0" value="0" oninput="calc()">
+  </div>
+  <div class="card"><div class="label">Neto mes normal</div><div class="big" id="cNetoMes" style="font-size:34px;color:var(--accent)">—</div>
+    <div class="row"><span>Neto al año</span><b id="cNetoAno"></b></div>
+    <div class="row"><span>Bruto al año</span><b id="cBrutoAno"></b></div>
+    <div class="row"><span id="lblExtraRow">Mes con paga extra</span><b id="cNetoExtra"></b></div>
+    <div class="row"><span>Importe de cada paga</span><b id="cPaga"></b></div>
+    <div class="row"><span>Seguridad Social (tú)</span><b id="cSS"></b></div>
+    <div class="row"><span>IRPF estimado</span><b id="cIRPF"></b></div>
+    <div class="row"><span>Coste para la empresa / año</span><b id="cCoste"></b></div>
+    <div class="row"><span>Precio por hora</span><b id="cHora"></b></div>
+    <p class="mut" id="cAviso"></p>
+  </div>
+  <button class="btn sec" onclick="copySummary()">Copiar resumen de la nómina</button>
+</section>
+
+<!-- TURNOS -->
+<section id="v-turnos" class="view">
+  <h1>Turnos</h1><p class="mut">Toca un día, elige tu código y la app reparte sola las horas normales y nocturnas (22:00–06:00).</p>
+  <div class="card">
+    <div style="display:flex;gap:8px"><button class="btn sec" style="margin:0" onclick="moveMonth(-1)">‹ Mes</button><button class="btn sec" style="margin:0" onclick="moveMonth(1)">Mes ›</button></div>
+    <h2 id="calTitle" style="text-align:center;margin:14px 0 8px"></h2>
+    <label>Comunidad (festivos autonómicos)</label><select id="comunidad" onchange="renderCal()"></select>
+    <div class="cal" id="cal"></div>
+    <p class="mut"><span style="color:var(--red)">●</span> Festivo &nbsp; <span style="color:var(--gold)">●</span> Fin de semana &nbsp; Toca un día para asignar turno.</p>
+    <div id="festName" class="mut" style="font-weight:700"></div>
+  </div>
+  <div class="card" id="editor">
+    <h3 id="edTitle" style="margin-top:0">Día seleccionado</h3>
+    <div class="chips" id="chips"></div>
+    <label>Horas extra ese día</label><input id="heDia" type="number" inputmode="decimal" value="0" min="0" oninput="saveDay()">
+    <div class="row"><span>Horas del turno</span><b id="edHoras">—</b></div>
+    <div class="row"><span>Bruto estimado del día</span><b id="edBruto">—</b></div>
+    <button class="btn sec" onclick="clearDay()">Quitar turno de este día</button>
+  </div>
+  <div class="card"><div class="label">Resumen del mes</div>
+    <div class="row"><span>Días trabajados</span><b id="tDias">0</b></div>
+    <div class="row"><span>Horas normales</span><b id="tNorm">0 h</b></div>
+    <div class="row"><span>Horas nocturnas</span><b id="tNoct">0 h</b></div>
+    <div class="row"><span>Horas en festivo / finde</span><b id="tFest">0 h</b></div>
+    <div class="row"><span>Horas extra</span><b id="tExtra">0 h</b></div>
+    <div class="row"><span>Pluses del mes (turnos)</span><b id="tPluses">0,00 €</b></div>
+    <button class="btn" onclick="sendToCalc()">Llevar estos pluses a la calculadora →</button>
+  </div>
+</section>
+
+<!-- MAS -->
+<section id="v-mas" class="view">
+  <h1>Más</h1>
+
+  <div class="card" id="perfilCard">
+    <h3 style="margin-top:0">Mi perfil</h3>
+    <p class="mut" style="margin-top:0">Actualiza tus datos y pulsa guardar: la calculadora, el inicio y los turnos se recalculan con tu perfil nuevo.</p>
+    <label>Nombre</label><input id="pfNombre" type="text" value="Ruben" autocomplete="name">
+    <label>Empresa</label><input id="pfEmpresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization">
+    <label>Centro / servicio</label><input id="pfCentro" type="text" value="CRA">
+    <label>Categoría del convenio</label><select id="pfCat"></select>
+    <label>Quinquenios de antigüedad</label><input id="pfQuin" type="number" min="0" max="10" value="1">
+    <label>Número de pagas al año</label>
+    <select id="pfPagas"><option value="12">12 pagas · sin extras, todo prorrateado</option><option value="13">13 pagas · 1 paga extra</option><option value="14" selected>14 pagas · 2 pagas extra</option></select>
+    <label>Hijos</label><input id="pfHijos" type="number" min="0" value="0">
+    <div class="row" style="margin-top:10px"><span>Perfil actual</span><b id="pfResumen">—</b></div>
+    <button class="btn" onclick="saveProfile()">Guardar perfil actualizado</button>
+    <button class="btn sec" onclick="resetProfile()">Volver a tu perfil de convenio</button>
+  </div>
+
+  <div class="card" id="nominasCard">
+    <h3 style="margin-top:0">Mis nóminas en foto</h3>
+    <p class="mut" style="margin-top:0">Haz una foto a tu nómina en papel o elige una imagen de la galería. Toca una foto para verla en grande y compárala con el cálculo de la app.</p>
+    <label>Mes de la nómina</label><input id="nomMes" type="month" value="2026-12">
+    <div class="up">
+      <div class="big2" aria-hidden="true">＋</div>
+      <p style="margin:8px 0 12px;font-weight:800">Sube una o varias imágenes de tus nóminas</p>
+      <label for="nomFile" style="display:block;margin:0;background:var(--accent);color:#fff;border-radius:12px;padding:14px;font-weight:900;cursor:pointer">Elegir imágenes</label>
+      <input id="nomFile" type="file" accept="image/*" multiple onchange="addNominas(this)" style="display:none">
+      <p class="mut" style="margin:10px 0 0">JPG, PNG o foto de la cámara · en esta sesión</p>
+    </div>
+    <p class="mut" id="nomCount" style="font-weight:700">Todavía no has subido ninguna foto en esta sesión.</p>
+    <div class="gal" id="nomGal"></div>
+    <button class="btn sec" id="nomClear" onclick="clearNominas()" style="display:none">Borrar todas las fotos</button>
+  </div>
+
+  <div class="card"><h3 style="margin-top:0">Tus 41 códigos de turno</h3><div id="listaCodigos" class="mut"></div></div>
+  <div class="card"><h3 style="margin-top:0">Cómo se calcula</h3><p class="mut">Seguridad Social 2026: contingencias comunes 4,70 %, desempleo 1,55 % (indefinido), formación 0,10 % y MEI 0,15 %. IRPF estimado por tramos con mínimo personal de 5.550 €. Convenio Estatal de Empresas de Seguridad 2026–2030: jornada de 1.782 h/año. Tu convenio reparte el salario en 15 pagas (extras en marzo, julio y Navidad, sin transporte ni vestuario); en esta versión puedes repartir el mismo bruto anual en 12, 13 o 14 pagas desde tu perfil o la calculadora, y cada paga cambia en consecuencia. Es una estimación: tu retención real puede variar.</p>
+  <button class="btn sec" onclick="copySummary()">Copiar resumen</button></div>
+</section>
+</div>
+
+<nav><div class="in">
+<button class="on" data-v="home" onclick="go('home')"><span>⌂</span>Inicio</button>
+<button data-v="calc" onclick="go('calc')"><span>€</span>Calculadora</button>
+<button data-v="turnos" onclick="go('turnos')"><span>▦</span>Turnos</button>
+<button data-v="mas" onclick="go('mas')"><span>≡</span>Más</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<div id="visor" onclick="closeVisor()"><img id="visorImg" alt="Foto de nómina ampliada"><p>Toca para cerrar</p></div>
+
+<script>
+var fmt=function(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR'})};
+var fmt2=function(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:2})};
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
+function go(v){document.querySelectorAll('.view').forEach(function(e){e.classList.remove('on')});document.getElementById('v-'+v).classList.add('on');document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo(0,0)}
+function goPerfil(){go('mas');setTimeout(function(){document.getElementById('perfilCard').scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function goNominas(){go('mas');setTimeout(function(){document.getElementById('nominasCard').scrollIntoView({behavior:'smooth',block:'start'})},60)}
+
+var CATS={
+ revisor:{n:'Revisor/a de Sistemas (CRA)',base:1241.52,trans:137.81,vest:90.67,q:54.84,noct:1.33},
+ operador:{n:'Operador/a de Seguridad (CRA)',base:1139.60,trans:137.81,vest:68.53,q:38.74,noct:0.99},
+ vig_sin:{n:'Vigilante sin arma',base:1161.28,trans:137.81,vest:112.28,q:45.86,noct:1.26,extraPelig:24.08},
+ vig_con:{n:'Vigilante con arma',base:1161.28,trans:137.81,vest:112.28,q:45.86,noct:1.26,extraPelig:179.90},
+ of1:{n:'Oficial 1ª Seguridad Electrónica',base:1495.86,trans:137.81,vest:73.60,q:67.55,noct:1.65},
+ of2:{n:'Oficial 2ª Seguridad Electrónica',base:1336.71,trans:137.81,vest:80.45,q:59.61,noct:1.44},
+ of3:{n:'Oficial 3ª Seguridad Electrónica',base:1178.95,trans:137.81,vest:103.83,q:51.68,noct:1.30}
+};
+var FEST=1.02, NOCHE_ESP=83.48, modo='bruto', last=null;
+var PAGAS=14;
+var profile={nombre:'Ruben',empresa:'',centro:'CRA'};
+function setModo(m){modo=m;document.getElementById('mBruto').classList.toggle('on',m==='bruto');document.getElementById('mNeto').classList.toggle('on',m==='neto');document.getElementById('lblImporte').textContent=m==='bruto'?'Salario base anual (€)':'Neto que quieres cobrar al mes (€)';calc()}
+function setPagas(n,skip){PAGAS=+n;[12,13,14].forEach(function(x){document.getElementById('pg'+x).classList.toggle('on',x===PAGAS)});document.getElementById('pfPagas').value=String(PAGAS);
+ document.getElementById('pagasInfo').textContent=PAGAS===12?'12 pagas: sin pagas extra, todo el bruto anual se reparte mes a mes.':(PAGAS===13?'13 pagas: 12 mensualidades + 1 paga extra. El bruto anual no cambia.':'14 pagas: 12 mensualidades + 2 pagas extra. El bruto anual no cambia, se reparte entre más o menos pagas.');
+ if(!skip)calc()}
+function applyCat(recalc){var c=CATS[document.getElementById('cat').value];var q=+document.getElementById('quin').value||0;var paga=c.base+(c.extraPelig||0)+q*c.q;document.getElementById('importe').value=(paga*15).toFixed(2);document.getElementById('plus').value=(c.trans+c.vest).toFixed(2);syncProfileResumen();if(recalc!==false)calc()}
+function escala(base){var tr=[[12450,19],[20200,24],[35200,30],[60000,37],[300000,45],[1e18,47]],cu=0,prev=0;for(var i=0;i<tr.length;i++){if(base<=prev)break;cu+=(Math.min(base,tr[i][0])-prev)*tr[i][1]/100;prev=tr[i][0]}return cu}
+function compute(baseAnual){
+ var plusMes=+document.getElementById('plus').value||0, pt=+document.getElementById('plusTurnos').value||0, heMes=+document.getElementById('heMes').value||0;
+ var c=CATS[document.getElementById('cat').value];var q=+document.getElementById('quin').value||0;var paga=c.base+(c.extraPelig||0)+q*c.q;var precioHE=paga*15/1782;
+ var comp=(plusMes+pt)*12+heMes*12*precioHE;var bruto=baseAnual+comp;
+ var baseCot=Math.min(bruto/12,5101.20)*12;var ss=baseCot*(4.70+1.55+0.10+0.15)/100;
+ var hijos=+document.getElementById('hijos').value||0;var minimo=5550;for(var i=0;i<hijos;i++)minimo+=[2400,2700,4000][i]||4500;
+ var rn=Math.max(0,bruto-ss-2000);var red=rn<=13115?5565:(rn<16825?5565-1.5*(rn-13115):0);red=Math.min(red,rn);
+ var bI=Math.max(0,rn-red);var irpf=Math.max(0,escala(bI)-escala(Math.min(minimo,bI)));
+ var neto=bruto-ss-irpf;var tasa=bruto?irpf/bruto:0;var cadaPaga=baseAnual/PAGAS;var brutoMes=cadaPaga+plusMes+pt+heMes*precioHE;var netoMes=brutoMes-ss/12-brutoMes*tasa;
+ var netoExtra=PAGAS>12?netoMes+cadaPaga*(1-tasa):netoMes;
+ return{bruto:bruto,brutoMes:brutoMes,ss:ss,irpf:irpf,neto:neto,netoMes:netoMes,netoExtra:netoExtra,coste:bruto+baseCot*(23.6+5.5+0.2+0.6+0.75+1.5)/100,hora:bruto/1782,precioHE:precioHE,baseAnual:baseAnual,pagas:PAGAS,cadaPaga:cadaPaga};
+}
+function calc(){
+ var imp=+document.getElementById('importe').value||0;var r;
+ if(modo==='bruto'){r=compute(imp)}else{var lo=imp*12,hi=lo*2.2+1000;for(var i=0;i<50;i++){var mid=(lo+hi)/2;if(compute(mid).netoMes<imp)lo=mid;else hi=mid}r=compute((lo+hi)/2)}
+ last=r;
+ document.getElementById('cNetoMes').textContent=fmt2(r.netoMes);document.getElementById('cNetoAno').textContent=fmt2(r.neto);document.getElementById('cBrutoAno').textContent=fmt2(r.bruto);document.getElementById('cNetoExtra').textContent=fmt2(r.netoExtra);document.getElementById('cPaga').textContent=fmt2(r.cadaPaga);document.getElementById('cSS').textContent=fmt2(r.ss)+' / año';document.getElementById('cIRPF').textContent=fmt2(r.irpf)+' / año ('+(r.bruto?(r.irpf/r.bruto*100).toFixed(2):0)+' %)';document.getElementById('cCoste').textContent=fmt2(r.coste);document.getElementById('cHora').textContent=fmt2(r.hora);
+ document.getElementById('lblExtraRow').textContent=PAGAS===12?'Mes normal (12 pagas, sin extra)':'Mes con paga extra';
+ document.getElementById('cAviso').textContent=r.bruto<17094?'⚠ Por debajo del SMI 2026 (17.094 €/año a jornada completa).':'';
+ var c=CATS[document.getElementById('cat').value];var q=+document.getElementById('quin').value||0;
+ document.getElementById('netHero').textContent=fmt2(r.netoMes)+' netos / mes';
+ document.getElementById('heroPill').textContent='Hola, '+profile.nombre+' · '+c.n+(profile.centro?' · '+profile.centro:'');
+ document.getElementById('heroSub').textContent='Neto estimado en un mes normal, con tu perfil de '+c.n+', '+q+(q===1?' quinquenio':' quinquenios')+' y '+PAGAS+' pagas al año.'+(profile.empresa?' Empresa: '+profile.empresa+'.':'');
+ document.getElementById('hBrutoMes').textContent=fmt2(r.brutoMes);document.getElementById('hBrutoAno').textContent=fmt(r.bruto);document.getElementById('hExtra').textContent=fmt2(r.cadaPaga);document.getElementById('hHoraExtra').textContent=fmt2(r.precioHE);
+ document.getElementById('hPagasTxt').textContent=PAGAS+' pagas al año';
+ document.getElementById('hExtraTxt').textContent=PAGAS===12?'Sin pagas extra':(PAGAS===13?'Con 1 paga extra':'Con las 2 extras');
+ document.getElementById('hCadaTxt').textContent=PAGAS===12?'Cada mensualidad, con las extras prorrateadas':'Importe de cada una de las '+PAGAS+' pagas';
+ document.getElementById('rBase').textContent=fmt2(c.base);document.getElementById('rAnt').textContent=fmt2(q*c.q);document.getElementById('rAntLbl').textContent='Antigüedad · '+q+(q===1?' quinquenio':' quinquenios');document.getElementById('rTrans').textContent=fmt2(c.trans);document.getElementById('rVest').textContent=fmt2(c.vest);document.getElementById('rPagas').textContent=PAGAS+' al año';document.getElementById('rNoct').textContent=fmt2(c.noct)+' /h';
+ syncProfileResumen();
+}
+function syncProfileResumen(){var el=document.getElementById('pfResumen');if(!el)return;var c=CATS[document.getElementById('cat').value];var q=+document.getElementById('quin').value||0;el.textContent=c.n.split(' (')[0]+' · '+q+' q. · '+PAGAS+' pagas'}
+function saveProfile(){
+ profile.nombre=document.getElementById('pfNombre').value.trim()||'Ruben';
+ profile.empresa=document.getElementById('pfEmpresa').value.trim();
+ profile.centro=document.getElementById('pfCentro').value.trim();
+ document.getElementById('cat').value=document.getElementById('pfCat').value;
+ document.getElementById('quin').value=document.getElementById('pfQuin').value;
+ document.getElementById('hijos').value=document.getElementById('pfHijos').value;
+ setPagas(+document.getElementById('pfPagas').value,true);
+ applyCat(false);calc();renderCal();
+ toast('Perfil actualizado');go('home');
+}
+function resetProfile(){
+ document.getElementById('pfNombre').value='Ruben';document.getElementById('pfEmpresa').value='';document.getElementById('pfCentro').value='CRA';
+ document.getElementById('pfCat').value='revisor';document.getElementById('pfQuin').value='1';document.getElementById('pfHijos').value='0';document.getElementById('pfPagas').value='14';
+ saveProfile();
+}
+function copySummary(){if(!last)return;var txt='Nómina Pro Móvil — '+profile.nombre+' · Bruto año: '+fmt2(last.bruto)+' · '+last.pagas+' pagas · Cada paga: '+fmt2(last.cadaPaga)+' · Neto mes normal: '+fmt2(last.netoMes)+' · Neto año: '+fmt2(last.neto)+' · SS: '+fmt2(last.ss)+' · IRPF: '+fmt2(last.irpf);if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Resumen copiado')});else toast(txt)}
+
+/* Fotos de nóminas (solo en memoria, durante la sesión) */
+var nominas=[];
+function mesBonito(v){if(!v)return 'Sin mes';var p=v.split('-');var d=new Date(+p[0],+p[1]-1,1);return d.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}
+function addNominas(inp){
+ var mes=document.getElementById('nomMes').value;var files=inp.files||[];var added=0;
+ for(var i=0;i<files.length;i++){var f=files[i];if(f.type.indexOf('image/')!==0)continue;nominas.push({name:f.name,size:f.size,mes:mes,url:URL.createObjectURL(f)});added++}
+ inp.value='';renderNominas();
+ toast(added?(added===1?'Foto añadida':'Fotos añadidas: '+added):'Elige archivos de imagen');
+}
+function renderNominas(){
+ var gal=document.getElementById('nomGal');var cnt=document.getElementById('nomCount');
+ document.getElementById('nomClear').style.display=nominas.length?'block':'none';
+ cnt.textContent=nominas.length?('Tienes '+nominas.length+(nominas.length===1?' foto':' fotos')+' de nómina en esta sesión. Toca una para verla en grande.'):'Todavía no has subido ninguna foto en esta sesión.';
+ gal.innerHTML=nominas.map(function(n,i){var kb=n.size>=1048576?(n.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n.size/1024))+' KB';return '<div class="nom"><img src="'+n.url+'" alt="Foto de nómina de '+mesBonito(n.mes)+'" onclick="viewNom('+i+')"><div class="inf"><b>'+n.name.replace(/</g,'&lt;')+'</b><span>'+mesBonito(n.mes)+' · '+kb+'</span><button onclick="delNom('+i+')">Quitar foto</button></div></div>'}).join('');
+}
+function delNom(i){if(nominas[i])URL.revokeObjectURL(nominas[i].url);nominas.splice(i,1);renderNominas();toast('Foto quitada')}
+function clearNominas(){nominas.forEach(function(n){URL.revokeObjectURL(n.url)});nominas=[];renderNominas();toast('Fotos borradas')}
+function viewNom(i){if(!nominas[i])return;document.getElementById('visorImg').src=nominas[i].url;document.getElementById('visor').style.display='flex'}
+function closeVisor(){document.getElementById('visor').style.display='none';document.getElementById('visorImg').src=''}
+
+/* Festivos + códigos */
+var COMS={madrid:'Comunidad de Madrid',andalucia:'Andalucía',cataluna:'Cataluña',valenciana:'Comunitat Valenciana',galicia:'Galicia',pais_vasco:'País Vasco',castilla_y_leon:'Castilla y León',aragon:'Aragón',canarias:'Canarias',baleares:'Illes Balears',asturias:'Asturias',cantabria:'Cantabria',castilla_la_mancha:'Castilla-La Mancha',extremadura:'Extremadura',murcia:'Región de Murcia',navarra:'Navarra',rioja:'La Rioja',ceuta:'Ceuta',melilla:'Melilla'};
+var NAC={'2026':{'01-01':'Año Nuevo','01-06':'Epifanía','04-03':'Viernes Santo','05-01':'Fiesta del Trabajo','08-15':'Asunción','10-12':'Fiesta Nacional','12-08':'Inmaculada','12-25':'Navidad'},'2027':{'01-01':'Año Nuevo','01-06':'Epifanía','03-26':'Viernes Santo','05-01':'Fiesta del Trabajo','10-12':'Fiesta Nacional','11-01':'Todos los Santos','12-06':'Constitución','12-08':'Inmaculada','12-25':'Navidad'}};
+var AUT={'2026':{madrid:{'04-02':'Jueves Santo','05-02':'Fiesta de la Comunidad de Madrid','11-02':'Todos los Santos (traslado)','12-07':'Constitución (traslado)'}},'2027':{madrid:{'03-19':'San José','03-25':'Jueves Santo','08-16':'Asunción (traslado)'}}};
+function festivo(y,m,d){var k=String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');var yr=NAC[y]||{};if(yr[k])return{n:yr[k],a:'Nacional'};var au=(AUT[y]||{})[document.getElementById('comunidad').value]||{};if(au[k])return{n:au[k],a:'Autonómico'};return null}
+var CODS=[['M','07:00','15:00'],['M1','07:00','13:00'],['M2','08:00','15:00'],['M3','08:00','14:00'],['M4','09:00','15:00'],['M5','07:00','16:30'],['M6','08:00','16:00'],['M7','07:30','16:30'],['M8','08:00','16:30'],['M9','10:00','16:00'],['M11','08:30','16:30'],['M12','08:00','14:30'],['MT1','10:00','19:00'],['MT2','11:00','19:00'],['MT3','11:00','20:00'],['T','15:00','23:00'],['T2','14:00','20:00'],['T3','15:00','22:00'],['T4','14:00','22:00'],['T5','14:00','23:00'],['T6','15:00','00:00'],['T7','13:00','22:00'],['T8','14:00','00:00'],['T9','13:00','21:00'],['P','08:30','18:00'],['P1','09:00','18:00'],['P3','08:00','18:00'],['P4','08:00','17:30'],['P5','08:00','18:30'],['P7','12:00','18:00'],['P8','12:00','20:00'],['P13','08:00','17:00'],['P14','09:00','17:00'],['P17','10:00','18:00'],['D','08:00','20:00'],['N2','20:00','08:00'],['N3','21:00','07:00'],['N4','21:00','08:00'],['N5','22:00','07:00'],['N7','20:00','07:00'],['N8','22:00','08:00']];
+function mins(s){var p=s.split(':');return +p[0]*60+(+p[1])}
+function reparto(ini,fin){var a=mins(ini),dur=mins(fin)-a;if(dur<=0)dur+=1440;var noct=0;for(var t=0;t<dur;t+=30){var r=(a+t)%1440;if(r>=1320||r<360)noct+=Math.min(30,dur-t)}return{total:dur/60,noct:noct/60,norm:dur/60-noct/60}}
+var cur=new Date();cur.setDate(1);var sel=null,days={};
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderCal(){
+ var y=cur.getFullYear(),m=cur.getMonth();document.getElementById('calTitle').textContent=cur.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+ var html=['L','M','X','J','V','S','D'].map(function(x){return '<div class="dow">'+x+'</div>'}).join('');
+ var first=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();
+ for(var i=0;i<first;i++)html+='<div class="day empty"></div>';
+ for(var d=1;d<=nd;d++){var dt=new Date(y,m,d),f=festivo(y,m,d),we=dt.getDay()===0||dt.getDay()===6,k=key(dt),rec=days[k];
+  html+='<button class="day '+(f?'fest':we?'we':'')+(sel===k?' sel':'')+'" onclick="pick(\''+k+'\')">'+d+(rec?'<small>'+rec.code+'</small>':'')+(f?'<small style="color:var(--red)">Festivo</small>':'')+'</button>'}
+ document.getElementById('cal').innerHTML=html;updateSummary();
+}
+function pick(k){sel=k;var d=new Date(k+'T12:00:00');var f=festivo(d.getFullYear(),d.getMonth(),d.getDate());document.getElementById('festName').textContent=f?('🎉 '+f.n+' · festivo '+f.a.toLowerCase()):'';document.getElementById('edTitle').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});var rec=days[k];document.getElementById('heDia').value=rec?rec.he:0;document.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('on',rec&&ch.dataset.c===rec.code)});showDay();renderCal()}
+function showDay(){if(!sel)return;var rec=days[sel];if(!rec){document.getElementById('edHoras').textContent='Sin turno';document.getElementById('edBruto').textContent='—';return}var c=CATS[document.getElementById('cat').value];var r=reparto(rec.ini,rec.fin);var d=new Date(sel+'T12:00:00');var isF=!!festivo(d.getFullYear(),d.getMonth(),d.getDate())||d.getDay()===0||d.getDay()===6;var bruto=r.total*(last?last.hora:12.46)+r.noct*c.noct+(isF?r.total*FEST:0)+(rec.he||0)*(last?last.precioHE:10.91)+(((d.getMonth()===11&&(d.getDate()===24||d.getDate()===31))&&rec.code[0]==='N')?NOCHE_ESP:0);document.getElementById('edHoras').textContent=r.total+' h ('+r.norm+' normales · '+r.noct+' nocturnas)';document.getElementById('edBruto').textContent=fmt2(bruto)}
+function setCode(code,ini,fin){if(!sel){toast('Toca primero un día');return}days[sel]={code:code,ini:ini,fin:fin,he:+document.getElementById('heDia').value||0};pick(sel)}
+function saveDay(){if(sel&&days[sel]){days[sel].he=+document.getElementById('heDia').value||0;showDay();updateSummary()}}
+function clearDay(){if(sel)delete days[sel];showDay();renderCal();toast('Turno quitado')}
+function moveMonth(n){cur.setMonth(cur.getMonth()+n);renderCal()}
+function monthTotals(){var c=CATS[document.getElementById('cat').value];var t={dias:0,norm:0,noct:0,fest:0,he:0,pluses:0};Object.keys(days).forEach(function(k){var d=new Date(k+'T12:00:00');if(d.getMonth()!==cur.getMonth()||d.getFullYear()!==cur.getFullYear())return;var rec=days[k];var r=reparto(rec.ini,rec.fin);var isF=!!festivo(d.getFullYear(),d.getMonth(),d.getDate())||d.getDay()===0||d.getDay()===6;t.dias++;t.norm+=r.norm;t.noct+=r.noct;if(isF)t.fest+=r.total;t.he+=rec.he||0;t.pluses+=r.noct*c.noct+(isF?r.total*FEST:0)+(rec.he||0)*(last?last.precioHE:10.91)+(((d.getMonth()===11&&(d.getDate()===24||d.getDate()===31))&&rec.code[0]==='N')?NOCHE_ESP:0)});return t}
+function updateSummary(){var t=monthTotals();document.getElementById('tDias').textContent=t.dias;document.getElementById('tNorm').textContent=t.norm.toFixed(1)+' h';document.getElementById('tNoct').textContent=t.noct.toFixed(1)+' h';document.getElementById('tFest').textContent=t.fest.toFixed(1)+' h';document.getElementById('tExtra').textContent=t.he+' h';document.getElementById('tPluses').textContent=fmt2(t.pluses);showDay()}
+function sendToCalc(){var t=monthTotals();document.getElementById('plusTurnos').value=t.pluses.toFixed(2);calc();go('calc');toast('Pluses del mes llevados a la calculadora')}
+
+/* init */
+var catSel=document.getElementById('cat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CATS[k].n;catSel.appendChild(o)});catSel.value='revisor';
+var pfSel=document.getElementById('pfCat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CATS[k].n;pfSel.appendChild(o)});pfSel.value='revisor';
+var comSel=document.getElementById('comunidad');Object.keys(COMS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=COMS[k];comSel.appendChild(o)});comSel.value='madrid';
+document.getElementById('chips').innerHTML=CODS.map(function(c){return '<button class="chip" data-c="'+c[0]+'" onclick="setCode(\''+c[0]+'\',\''+c[1]+'\',\''+c[2]+'\')">'+c[0]+' · '+c[1]+'–'+c[2]+'</button>'}).join('');
+document.getElementById('listaCodigos').innerHTML=CODS.map(function(c){return '<div class="row"><span><b>'+c[0]+'</b></span><span>'+c[1]+' – '+c[2]+'</span></div>'}).join('');
+setPagas(14,true);applyCat(false);calc();renderCal();renderNominas();
+</script>
+</body>
+</html>

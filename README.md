@@ -26,6 +26,12 @@ Calculadora de nómina española para móvil y escritorio, con calendario de tur
 
 - `nomina-pro-movil.html`: la app completa en un solo archivo HTML. Ábrelo en cualquier navegador, en el móvil o en el PC, sin servidor ni conexión.
 - `nomina-pro-1.2.apk`: app Android (paquete `es.nominapro.app`, versión 1.2). Instálala en el móvil permitiendo instalar desde el archivo. Es una versión firmada con clave de prueba, para instalar directamente, no para Google Play. Actualiza la 1.1 sin desinstalar, con la misma firma.
+- `nomina-pro-1.4.apk`: app Android (paquete `es.nominapro.app`, versión 1.4). Instálala en el móvil permitiendo instalar desde el archivo. Es una versión firmada con clave de prueba, para instalar directamente, no para Google Play. Actualiza la 1.3 sin desinstalar, con la misma firma.
+
+## Novedades v1.4
+
+- Perfil genérico al abrirla por primera vez: todos los campos vacíos, cada persona pone sus datos y el perfil se guarda en su móvil.
+- Selector de convenio: Seguridad Privada, Comercio, Hostelería, Construcción, Limpieza, Oficinas y Despachos, Metal y Otro convenio / personalizado. Seguridad Privada conserva sus tablas oficiales 2026-2030; los otros sectores se regulan por convenios provinciales, así que sus valores son orientativos de referencia estatal.
 
 ## Novedades v1.2
 

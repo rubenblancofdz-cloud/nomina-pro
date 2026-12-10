@@ -26,7 +26,17 @@ input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;paddin
 .seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.seg3 button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-weight:800;padding:12px}.seg3 button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn{width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:900;padding:14px;margin-top:14px}.btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.conv-search{width:100%}
+.catrow{padding:10px 0;border-bottom:1px solid var(--line)}.catrow:last-child{border:0}
+.catrow b{font-size:14px;line-height:1.3;display:block}
+.catrow .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.catrow .nums span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}
+.catrow .hl{background:var(--accent);color:#fff;border-color:var(--accent)}
+details.grp{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-bottom:10px;background:var(--card)}
+details.grp summary{font-size:15px}
+.art p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:0}.kv span{color:var(--muted)}
 nav button{background:none;border:0;color:var(--muted);font-weight:800;font-size:12px;padding:10px 4px 8px;min-height:60px}nav button span{display:block;font-size:22px;line-height:1}nav button.on{color:var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;font-size:11px;font-weight:900;color:var(--muted);padding:4px 0}
 .day{aspect-ratio:.92;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:5px;font-size:13px;font-weight:800;position:relative;text-align:left;min-height:52px}
@@ -75,6 +85,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:800;
   <button class="btn sec" onclick="go('turnos')">Ver mi calendario de turnos →</button>
   <button class="btn sec" onclick="goPerfil()">Actualizar mi perfil →</button>
   <button class="btn sec" onclick="goNominas()">Subir foto de mi nómina →</button>
+  <button class="btn sec" onclick="go('convenio')">Ver convenio y tablas Securitas →</button>
 </section>
 
 <!-- CALC -->
@@ -178,12 +189,164 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:800;
   <div class="card"><h3 style="margin-top:0">Cómo se calcula</h3><p class="mut">Seguridad Social 2026: contingencias comunes 4,70 %, desempleo 1,55 % (indefinido), formación 0,10 % y MEI 0,15 %. IRPF estimado por tramos con mínimo personal de 5.550 €. Convenio Estatal de Empresas de Seguridad 2026–2030: jornada de 1.782 h/año. Tu convenio reparte el salario en 15 pagas (extras en marzo, julio y Navidad, sin transporte ni vestuario); en esta versión puedes repartir el mismo bruto anual en 12, 13 o 14 pagas desde tu perfil o la calculadora, y cada paga cambia en consecuencia. Es una estimación: tu retención real puede variar.</p>
   <button class="btn sec" onclick="copySummary()">Copiar resumen</button></div>
 </section>
+
+<!-- CONVENIO -->
+<section id="v-convenio" class="view">
+  <h1>Convenio y tablas</h1>
+  <p class="mut">El convenio que se aplica en <b>Securitas Seguridad España, S.A.</b> y en todo el sector. Aquí tienes el resumen completo por artículos y las tablas salariales oficiales de 2026, con la evolución pactada hasta 2030.</p>
+
+  <div class="card">
+    <div class="label">Convenio aplicable</div>
+    <h2 style="margin:6px 0 8px">Convenio colectivo estatal de empresas de seguridad 2026–2030</h2>
+    <div class="kv"><span>Publicación</span><b>BOE núm. 95 · 18 abril 2026</b></div>
+    <div class="kv"><span>Referencia</span><b>BOE-A-2026-8569</b></div>
+    <div class="kv"><span>Código de convenio</span><b>99004615011982</b></div>
+    <div class="kv"><span>Vigencia</span><b>1 ene 2026 – 31 dic 2030</b></div>
+    <div class="kv"><span>Ámbito</span><b>Estatal · toda España</b></div>
+    <div class="kv"><span>Jornada</span><b>1.782 h/año · 162 h/mes</b></div>
+    <div class="kv"><span>Pagas</span><b>15 pagas al año</b></div>
+    <div class="kv"><span>Vacaciones</span><b>31 días naturales</b></div>
+    <p class="mut">Firmado por FeSMC-UGT, CCOO del Hábitat y FTSP-USO con APROSER, FES y ASECOPS. Queda prorrogado hasta que lo sustituya otro convenio del mismo ámbito. La denuncia es automática a su vencimiento (art. 6).</p>
+    <a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://boe.es/boe/dias/2026/04/18/pdfs/BOE-A-2026-8569.pdf" target="_blank" rel="noopener">Abrir el texto oficial completo en el BOE ↗</a>
+    <p class="mut" style="margin-bottom:0">Ese PDF es el texto íntegro y oficial. Abajo tienes el convenio desglosado por capítulos y artículos para consultarlo sin salir de la app.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Securitas Seguridad España, S.A.</h3>
+    <div class="kv"><span>Razón social</span><b>Securitas Seguridad España, S.A.</b></div>
+    <div class="kv"><span>CIF</span><b>A79252219</b></div>
+    <div class="kv"><span>Nº Registro Seg. Privada</span><b>1898 · desde 07/03/1991</b></div>
+    <div class="kv"><span>Sede</span><b>Calle Entrepeñas, 27 · Madrid</b></div>
+    <div class="kv"><span>Plantilla</span><b>≈ 20.000 personas · 50 delegaciones</b></div>
+    <div class="kv"><span>Actividades autorizadas</span><b style="text-align:right">Vigilancia (V) · Protección personal (PP)<br>Instalación y mantenimiento (INS)<br>Central Receptora de Alarmas (CRA)<br>Depósito de explosivos (DE) · ámbito estatal</b></div>
+    <p class="mut" style="margin-bottom:0"><b>Importante:</b> Securitas no tiene unas tablas salariales propias distintas. Como empresa de seguridad privada aplica este mismo convenio estatal, por lo que las tablas de abajo son las de Securitas: son el mínimo que debe pagar por cada categoría. Sobre ellas se suman antigüedad y pluses de turno. No confundir con Securitas Direct / Verisure, que es otra empresa.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Subidas pactadas · art. 47</h3>
+    <div class="row"><span>2026</span><b>+3,00 %</b></div>
+    <div class="row"><span>2027</span><b>+3,50 %</b></div>
+    <div class="row"><span>2028</span><b>+4,00 %</b></div>
+    <div class="row"><span>2029</span><b>+4,00 %</b></div>
+    <div class="row"><span>2030</span><b>+4,50 %</b></div>
+    <p class="mut" style="margin-bottom:0">Se aplican a todos los conceptos: salario base, pluses, horas extra, trienios y quinquenios. Además, la disposición adicional 6ª prevé una cláusula de garantía frente al IPC con efectos desde el 1 de enero de 2027, con tope del 2 %, si el IPC acumulado supera la subida pactada.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Tablas salariales · Anexo primero</h3>
+    <p class="mut" style="margin-top:0">Importes brutos. <b>Total mensual</b> = mes ordinario con transporte y vestuario. <b>Total anual</b> = 12 mensualidades + 3 pagas extra (las extras no llevan transporte ni vestuario, art. 45). Busca tu categoría o filtra por grupo.</p>
+    <label>Año de la tabla</label>
+    <div class="seg3" style="grid-template-columns:repeat(5,1fr)" id="anioSeg">
+      <button data-a="2026" class="on" onclick="setAnioTabla(2026)">2026</button><button data-a="2027" onclick="setAnioTabla(2027)">2027</button><button data-a="2028" onclick="setAnioTabla(2028)">2028</button><button data-a="2029" onclick="setAnioTabla(2029)">2029</button><button data-a="2030" onclick="setAnioTabla(2030)">2030</button>
+    </div>
+    <p class="mut" id="anioNota" style="margin:8px 0 0">Tabla oficial 2026 del BOE.</p>
+    <label>Buscar categoría</label>
+    <input class="conv-search" id="buscaCat" type="search" placeholder="Ej.: revisor, vigilante, escolta…" oninput="renderTabla()">
+    <div id="tablaWrap" style="margin-top:10px"></div>
+    <p class="mut" style="margin-bottom:0">Tu categoría destacada: <b>Revisor/a de Sistemas — 1.470,00 €/mes · 21.364,56 €/año en 2026</b>, sin antigüedad. Con 1 quinquenio: 1.524,84 €/mes y 22.187,16 €/año.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Antigüedad · art. 42</h3>
+    <p class="mut" style="margin-top:0">Quinquenios desde el 1 de enero de 1997 (los trienios anteriores a 1997 quedan congelados). Se cobra desde el primer día del mes en que se cumple el quinquenio. Topes sobre el salario base: 10 % a los 5 años, 25 % a los 15, 40 % a los 20 y 60 % a los 25 o más.</p>
+    <div id="quinWrap"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Pluses y otros conceptos · arts. 43, 44 y 46 · Anexo segundo (2026)</h3>
+    <div class="row"><span>Peligrosidad sin arma (mínimo)</span><b>24,08 €/mes</b></div>
+    <div class="row"><span>Peligrosidad con arma</span><b>179,90 €/mes · 1,11 €/h</b></div>
+    <div class="row"><span>Peligrosidad transporte explosivos</span><b>191,59 €/mes</b></div>
+    <div class="row"><span>Peligrosidad vigilante explosivos</span><b>210,55 €/mes</b></div>
+    <div class="row"><span>Plus de escolta</span><b>312,99 €/mes · 1,93 €/h</b></div>
+    <div class="row"><span>Responsable de equipo</span><b>10 % del salario base</b></div>
+    <div class="row"><span>Nocturnidad vigilante / escolta</span><b>1,26 €/h</b></div>
+    <div class="row"><span>Nocturnidad revisor de sistemas</span><b>1,33 €/h</b></div>
+    <div class="row"><span>Nocturnidad operador CRA</span><b>0,99 €/h</b></div>
+    <div class="row"><span>Sábado, domingo y festivo</span><b>1,02 €/h</b></div>
+    <div class="row"><span>Nochebuena / Nochevieja</span><b>83,48 € o día libre</b></div>
+    <div class="row"><span>Plus aeropuerto</span><b>0,82 €/h</b></div>
+    <div class="row"><span>Radioscopia aeroportuaria</span><b>1,46 €/h</b></div>
+    <div class="row"><span>Filtro rotación aeropuerto</span><b>0,74 €/h</b></div>
+    <div class="row"><span>Radioscopia básica</span><b>0,21 €/h</b></div>
+    <div class="row"><span>Residencia Ceuta y Melilla</span><b>25 % salario base</b></div>
+    <div class="row"><span>Transporte (extrasalarial)</span><b>137,81 €/mes · 1.653,72 €/año</b></div>
+    <div class="row"><span>Kilometraje</span><b>0,35 €/km</b></div>
+    <div class="row"><span>Dieta · 1 comida / 2 comidas</span><b>11,93 € / 22,00 €</b></div>
+    <div class="row"><span>Dieta · pernocta + desayuno</span><b>20,18 €</b></div>
+    <div class="row"><span>Dieta · pernocta + 2 comidas</span><b>40,35 €</b></div>
+    <div class="row"><span>Seguro accidentes · muerte</span><b>37.577,84 €</b></div>
+    <div class="row"><span>Seguro accidentes · incapacidad</span><b>47.860,20 €</b></div>
+    <p class="mut" style="margin-bottom:0">Nocturnidad: horas de 22:00 a 06:00. Si se trabajan 4 o más horas nocturnas se abona toda la jornada, máximo 8 horas. La peligrosidad con arma sustituye a la mínima, nunca se suma. El plus de fin de semana no lo cobra quien fue contratado expresamente para esos días.</p>
+  </div>
+
+  <div class="card art">
+    <h3 style="margin-top:0">El convenio, artículo a artículo</h3>
+    <p class="mut" style="margin-top:0">Resumen fiel del texto oficial, organizado por capítulos. Toca cada bloque para desplegarlo.</p>
+
+    <details class="grp"><summary>Cap. I–II · Ámbito, vigencia y organización (arts. 1–12)</summary>
+      <p><b>Ámbito (arts. 1–4):</b> se aplica en toda España a las empresas de seguridad privada —vigilancia, protección de personas, transporte de fondos y explosivos, depósito y custodia, sistemas y CRA— y a todas sus personas trabajadoras, cualquiera que sea su puesto.</p>
+      <p><b>Vigencia (arts. 5–6):</b> del 1 de enero de 2026 al 31 de diciembre de 2030, prorrogado hasta su sustitución. Denuncia automática al vencimiento.</p>
+      <p><b>Igualdad (arts. 8 y 8 bis):</b> todas las empresas deben tener plan de igualdad y protocolo frente al acoso sexual, por razón de sexo y laboral.</p>
+      <p><b>Comisión Paritaria:</b> interpreta el convenio, vigila la cláusula de garantía salarial y adapta las tablas si sube el SMI (disp. adic. 5ª y 6ª).</p>
+    </details>
+
+    <details class="grp"><summary>Cap. III–V · Contratación, subrogación y prueba (arts. 13–26)</summary>
+      <p><b>Periodo de prueba (art. 13):</b> por escrito. Directivo/técnico: 6 meses. Personal cualificado: 3 meses. Seguridad mecánico-electrónica y personal operativo: 2 meses. Personal no cualificado: 15 días laborables. Sin prueba si la misma empresa recontrata en los 2 años siguientes.</p>
+      <p><b>Subrogación (art. 15):</b> al cambiar la empresa prestataria en servicios de vigilancia, sistemas, transporte de explosivos, protección personal y guarderío rural, la plantilla se subroga con sus condiciones y antigüedad.</p>
+      <p><b>Contratación y clasificación:</b> la categoría la marcan las funciones reales que se realizan, no el título del contrato.</p>
+    </details>
+
+    <details class="grp"><summary>Cap. VI · Clasificación profesional (arts. 27–35)</summary>
+      <p>7 grupos: <b>1)</b> Personal directivo, titulado y técnico (art. 29). <b>2)</b> Personal administrativo (art. 30). <b>3)</b> Mandos intermedios (art. 31). <b>4)</b> Personal operativo, habilitado y no habilitado (art. 32). <b>5)</b> Personal de seguridad mecánico-electrónica —aquí está Revisor/a de Sistemas— (art. 33). <b>6)</b> Oficios varios (art. 34). <b>7)</b> Personal subalterno (art. 35). En total, 64 categorías en las tablas.</p>
+    </details>
+
+    <details class="grp"><summary>Cap. VII · Retribuciones (arts. 38–50)</summary>
+      <p><b>Estructura (art. 40):</b> salario base + antigüedad + complementos de puesto (peligrosidad, actividad, nocturnidad, festivos…) + pluses extrasalariales (transporte y vestuario).</p>
+      <p><b>Anticipos (art. 39)</b> y <b>sueldo base (art. 41)</b> según la tabla del Anexo primero para cada nivel funcional.</p>
+      <p><b>Antigüedad (art. 42):</b> quinquenios; ver tabla de arriba.</p>
+      <p><b>Complementos de puesto (art. 43)</b> y <b>gratificaciones especiales (art. 44):</b> ver tabla de pluses. Nochebuena/Nochevieja: 83,48 € o día de descanso a elección de la persona trabajadora.</p>
+      <p><b>Pagas extraordinarias (art. 45):</b> son <b>3 al año</b> —marzo, julio y Navidad—, no 2. Cada una es una mensualidad del total de tabla <b>sin transporte ni vestuario</b>, más la antigüedad. Se pagan entre el 13 y el 15 de marzo, julio y diciembre. Pueden prorratearse en las 12 mensualidades por acuerdo (art. 45.3).</p>
+      <p><b>Indemnizaciones o suplidos (art. 46):</b> transporte 1.653,72 €/año en 12 mensualidades y vestuario según categoría; ambos extrasalariales.</p>
+      <p><b>Cuantía (art. 47):</b> subidas del 3 % / 3,5 % / 4 % / 4 % / 4,5 % de 2026 a 2030 en todos los conceptos.</p>
+      <p><b>Seguro colectivo (art. 48):</b> 37.577,84 € por muerte y 47.860,20 € por incapacidad permanente total, absoluta o gran invalidez.</p>
+    </details>
+
+    <details class="grp"><summary>Cap. VIII · Jornada, horas extra y descansos (arts. 51–55)</summary>
+      <p><b>Incapacidad temporal (art. 51):</b> accidente de trabajo, complemento hasta el 100 % de la tabla con antigüedad y peligrosidad. Enfermedad común: días 1–3 al 50 % (una vez al año), 4–20 hasta el 80 % (máx. dos veces al año), 21–40 hasta el 100 %, 41–60 al 90 %, 61–100 al 80 % con condiciones. Hospitalización: 100 % de la base de cotización hasta 40 días.</p>
+      <p><b>Jornada (art. 52):</b> 1.782 h/año, 162 h/mes. Trabajo nocturno de 22:00 a 06:00. Descanso mínimo de 13 horas entre jornadas. Al menos un fin de semana libre al mes y periodos de 48 h de descanso en fin de semana: 1 en 2027, 2 en 2028 y 3 desde 2029. Se libra la noche del 24 o la del 31 de diciembre. Cuadrante anual en servicios fijos, entregado un mes antes, con horquilla de 144–176 h/mes (134–162 en febrero). Órdenes mensuales con 7 días de antelación. Se pueden intercambiar turnos avisando con 24 h.</p>
+      <p><b>Horas extraordinarias (art. 53):</b> las que superan la jornada (en cuadrante anual, el reparto mensual; en el resto, 162 h/mes). Se pagan en la nómina del mes siguiente. Valor mínimo = hora ordinaria: salario ordinario anual (base, extras, peligrosidad mínima, actividad, escolta y antigüedad, sin transporte ni vestuario) ÷ 1.782 h. Si la hora extra es nocturna o festiva, se suma ese plus por hora.</p>
+      <p><b>Descanso anual (art. 55):</b> mínimo de 96 días naturales de descanso al año si la jornada diaria es de 8 h o más (sin contar vacaciones); el resto, día y medio semanal ininterrumpido. Más 1 día de asuntos propios al año, con las limitaciones del artículo.</p>
+    </details>
+
+    <details class="grp"><summary>Cap. IX–X · Permisos, vacaciones y excedencias (arts. 56–65)</summary>
+      <p><b>Permisos retribuidos (art. 56):</b> matrimonio o pareja de hecho registrada, 17 días naturales. Accidente, enfermedad grave, hospitalización o intervención de cónyuge, pareja o familiares hasta 2º grado, 5 días laborables. Fallecimiento de cónyuge, pareja o familiares hasta 2º grado, 2 días laborables (+2 por desplazamiento). Traslado de domicilio, 2 días. Boda de ascendientes, hermanos o descendientes, 1 día (+2 por desplazamiento). Bautizo y Primera Comunión de descendiente, 1 día. Médico especialista de la sanidad pública, hasta 3 horas. Más los permisos del Estatuto de los Trabajadores.</p>
+      <p><b>Vacaciones (art. 57):</b> 31 días naturales al año. Se pagan con el total de tabla + antigüedad + promedio de complementos variables de los últimos 12 meses. Cuadro fijado con 2 meses de antelación. Si coinciden con una baja, se disfrutan después, hasta 18 meses tras el año correspondiente.</p>
+      <p><b>Desconexión digital (art. 57 bis)</b> garantizada.</p>
+      <p><b>Desplazamientos y dietas (arts. 59–60):</b> 0,35 €/km y dietas de la tabla de pluses.</p>
+      <p><b>Excedencia voluntaria (art. 62):</b> con 1 año de antigüedad, de 4 meses a 5 años, sin cómputo de antigüedad. <b>Forzosa (art. 63.a)</b> por cargo público o sindical, con reserva de puesto. <b>Por cuidados (art. 63.b):</b> hasta 3 años por hijo/a y hasta 2 años por familiar, con reserva del mismo puesto el primer año. <b>Permisos sin sueldo (art. 65):</b> hasta 15 días naturales al año con 1 año de antigüedad.</p>
+    </details>
+
+    <details class="grp"><summary>Cap. XI–XIII · Extinción, jubilación y disciplina (arts. 66–77)</summary>
+      <p><b>Baja voluntaria (art. 66):</b> preaviso por escrito de 2 meses (directivo/técnico) o 15 días hábiles (resto). Incumplirlo descuenta el salario de los días no preavisados. El finiquito no libera hasta pasadas 72 horas desde su entrega.</p>
+      <p><b>Jubilación parcial (art. 69):</b> desde el 1 de enero de 2027, con 63 años y requisitos legales, la empresa debe aceptar un porcentaje de solicitudes fijado cada año por la Comisión Paritaria según el absentismo del sector (100 % si es ≤4 %, 0 % si supera el 8 %).</p>
+      <p><b>Régimen disciplinario (arts. 71–77):</b> faltas leves, graves y muy graves. Sanciones: leves, amonestación; graves, suspensión de 1 a 15 días o inhabilitación para ascenso de 1 año; muy graves, suspensión de 16 días a 2 meses, inhabilitación de 3 años o despido. Prescripción: 10, 20 y 60 días desde que la empresa las conoce, y 6 meses en todo caso. Frente a un abuso de autoridad cabe denuncia escrita con expediente en 5 días y respuesta en 10.</p>
+    </details>
+    <p class="mut" style="margin-bottom:0">Este resumen no sustituye al texto oficial. Para cualquier reclamación, el texto que vale es el del BOE enlazado arriba.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Fuentes</h3>
+    <p class="mut" style="margin:0">Convenio colectivo estatal de empresas de seguridad 2026–2030, Resolución de 8 de abril de 2026, BOE núm. 95 de 18 de abril de 2026 (BOE-A-2026-8569), Anexo primero y Anexo segundo. Datos de empresa: Registro Nacional de Seguridad Privada, Ministerio del Interior, listado actualizado a 1 de febrero de 2026. SMI 2026: 17.094 €/año — todas las categorías de la tabla están por encima.</p>
+  </div>
+</section>
 </div>
 
 <nav><div class="in">
 <button class="on" data-v="home" onclick="go('home')"><span>⌂</span>Inicio</button>
 <button data-v="calc" onclick="go('calc')"><span>€</span>Calculadora</button>
 <button data-v="turnos" onclick="go('turnos')"><span>▦</span>Turnos</button>
+<button data-v="convenio" onclick="go('convenio')"><span>§</span>Convenio</button>
 <button data-v="mas" onclick="go('mas')"><span>≡</span>Más</button>
 </div></nav>
 <div class="toast" id="toast"></div>
@@ -313,13 +476,48 @@ function monthTotals(){var c=CATS[document.getElementById('cat').value];var t={d
 function updateSummary(){var t=monthTotals();document.getElementById('tDias').textContent=t.dias;document.getElementById('tNorm').textContent=t.norm.toFixed(1)+' h';document.getElementById('tNoct').textContent=t.noct.toFixed(1)+' h';document.getElementById('tFest').textContent=t.fest.toFixed(1)+' h';document.getElementById('tExtra').textContent=t.he+' h';document.getElementById('tPluses').textContent=fmt2(t.pluses);showDay()}
 function sendToCalc(){var t=monthTotals();document.getElementById('plusTurnos').value=t.pluses.toFixed(2);calc();go('calc');toast('Pluses del mes llevados a la calculadora')}
 
+/* Convenio: tablas salariales 2026 (Anexo primero, BOE-A-2026-8569) */
+var ANIO_TABLA=2026;
+var FACTOR={2026:1,2027:1.035,2028:1.035*1.04,2029:1.035*1.04*1.04,2030:1.035*1.04*1.04*1.045};
+var TABLA=[
+ {g:'Personal directivo, titulado y técnico',rows:[
+  ['Director/a General',2265.77,0,0,137.81,0,2403.58,35640.27],['Director/a Comercial',2044.81,0,0,137.81,0,2182.62,32325.87],['Director/a Administrativo/a',2044.81,0,0,137.81,0,2182.62,32325.87],['Director/a Técnico/a y/o de Operaciones',2044.81,0,0,137.81,0,2182.62,32325.87],['Director/a de RR. HH. / de Personal',2044.81,0,0,137.81,0,2182.62,32325.87],['Jefe/a de Personal',1823.83,0,0,137.81,0,1961.64,29011.17],['Jefe/a de Seguridad',1823.83,0,0,137.81,0,1961.64,29011.17],['Titulado/a de Postgrado / Máster',1823.83,0,0,137.81,0,1961.64,29011.17],['Titulado/a de Grado',1602.80,0,0,137.81,0,1740.61,25695.72],['Técnico/a de Prevención Nivel Superior',1602.80,0,0,137.81,0,1740.61,25695.72],['Delegado/a-Gerente',1602.80,0,0,137.81,0,1740.61,25695.72]]},
+ {g:'Personal administrativo',rows:[
+  ['Jefe/a de Primera',1517.21,0,85.59,137.81,0,1740.61,25695.72],['Jefe/a de Segunda',1415.49,0,98.97,137.81,0,1652.27,24370.62],['Oficial de Primera (administrativo)',1226.24,0,126.15,137.81,0,1490.20,21939.57],['Oficial de Segunda (administrativo)',1160.86,0,132.61,137.81,0,1431.28,21055.77],['Azafato/a',1058.97,0,146.08,137.81,0,1342.86,19729.47],['Auxiliar',1058.97,0,146.08,137.81,0,1342.86,19729.47],['Telefonista',973.21,0,166.39,137.81,0,1277.41,18747.72],['Analista',1823.83,0,0,137.81,0,1961.64,29011.17],['Programador/a de Ordenador',1602.80,0,0,137.81,0,1740.61,25695.72],['Operador/a-Grabador/a Ordenador',1226.72,0,125.67,137.81,0,1490.20,21939.57],['Técnico/a de RR. HH.',1412.63,0,101.83,137.81,0,1652.27,24370.62],['Técnico/a de Prevención Nivel Intermedio',1412.63,0,101.83,137.81,0,1652.27,24370.62],['Delineante Proyectista',1412.63,0,101.83,137.81,0,1652.27,24370.62],['Delineante',1226.72,0,125.67,137.81,0,1490.20,21939.57],['Jefe/a de Ventas',1514.73,0,88.07,137.81,0,1740.61,25695.72],['Técnico/a Comercial',1412.63,0,101.83,137.81,0,1652.27,24370.62],['Gestor/a de Clientes',1259.30,0,123.80,137.81,0,1520.91,22400.22],['Vendedor/a-Promotor/a',1259.30,0,122.53,137.81,0,1519.64,22381.17]]},
+ {g:'Mandos intermedios',rows:[
+  ['Jefe/a de Tráfico',1597.51,0,12.92,137.81,0,1748.24,25810.17],['Jefe/a de Vigilancia',1597.51,0,12.92,137.81,0,1748.24,25810.17],['Jefe/a de Servicios',1597.51,0,12.92,137.81,0,1748.24,25810.17],['Jefe/a de Cámara o Tesorería',1597.51,0,12.92,137.81,0,1748.24,25810.17],['Inspector/a',1516.11,0,29.79,137.81,0,1683.71,24842.22],['Coordinador/a de servicios',1516.11,0,29.79,137.81,0,1683.71,24842.22],['Supervisor/a CRA',1460.66,0,12.92,137.81,0,1611.39,23757.42],['Jefe/a de Turno',1290.83,0,12.92,137.81,0,1441.56,21209.97],['Coordinador/a de departamento',1169.44,0,12.92,137.81,0,1320.17,19389.12]]},
+ {g:'Personal operativo · habilitado',rows:[
+  ['Vigilante de Seguridad de Transporte-Conductor',1285.55,179.90,210.19,137.81,114.56,1928.01,28163.04],['Vigilante de Seguridad de Transporte',1227.74,179.90,210.19,137.81,113.27,1868.91,27280.41],['Vigilante Transporte Explosivos-Conductor',1285.55,191.59,152.44,137.81,114.56,1881.95,27472.14],['Vigilante Transporte Explosivos',1227.74,191.59,152.44,137.81,113.27,1822.85,26589.51],['Vigilante de Explosivos',1161.28,210.55,40.17,137.81,112.25,1662.06,24180.72],['Vigilante de Seguridad',1161.28,24.08,0,137.81,112.28,1435.45,20781.48],['Vigilante de Seguridad (con arma)',1161.28,179.90,0,137.81,112.28,1591.27,23118.78],['Guarda Rural',1161.28,201.13,0,137.81,116.19,1616.41,23484.15],['Escolta',1161.28,177.15,0,137.81,115.67,1591.91,23118.21]]},
+ {g:'Personal operativo · no habilitado',rows:[
+  ['Operador/a de Seguridad (CRA)',1139.60,0,0,137.81,68.53,1345.94,19570.08],['Contador/a-Pagador/a',1078.17,0,80.32,137.81,72.85,1369.15,19905.27]]},
+ {g:'Seguridad mecánico-electrónica · tu grupo',rows:[
+  ['Encargado/a',1595.58,0,0,137.81,73.55,1806.94,26470.02],['Ayudante de Encargado/a',1139.60,0,0,137.81,113.48,1390.89,20109.48],['Revisor/a de Sistemas',1241.52,0,0,137.81,90.67,1470.00,21364.56],['Oficial 1ª Seguridad Electrónica',1495.86,0,0,137.81,73.60,1707.27,24974.82],['Oficial 2ª Seguridad Electrónica',1336.71,0,0,137.81,80.45,1554.97,22669.77],['Oficial 3ª Seguridad Electrónica',1178.95,0,0,137.81,103.83,1420.59,20583.93],['Especialista',1139.60,0,0,137.81,113.48,1390.89,20109.48],['Operador/a de soporte técnico',1139.60,0,0,137.81,113.44,1390.85,20109.00]]},
+ {g:'Oficios varios y personal subalterno',rows:[
+  ['Oficial de Primera (oficios)',1296.64,0,87.48,137.81,0,1521.93,22415.52],['Oficial de Segunda (oficios)',1054.32,0,106.52,137.81,0,1298.65,19066.32],['Ayudante (oficios)',1011.23,0,128.37,137.81,0,1277.41,18747.72],['Peón/a',1099.66,0,39.94,137.81,0,1277.41,18747.72],['Conductor/a',1074.37,0,183.07,137.81,113.40,1508.65,21876.12],['Ordenanza',1112.76,0,26.84,137.81,0,1277.41,18747.72],['Almacenero/a',1112.76,0,26.84,137.81,0,1277.41,18747.72],['Limpiador/a',1099.66,0,39.94,137.81,0,1277.41,18747.72]]}
+];
+var QUIN=[['Revisor/a de Sistemas',54.84,1.33],['Operador/a de Seguridad (CRA)',38.74,0.99],['Vigilante de Seguridad / Escolta / Explosivos / Guarda Rural',45.86,1.26],['Oficial 1ª Seguridad Electrónica',67.55,1.65],['Oficial 2ª Seguridad Electrónica',59.61,1.44],['Oficial 3ª Seguridad Electrónica',51.68,1.30],['Encargado/a (sistemas)',72.52,null],['Ayudante de Encargado/a / Especialista',39.25,null],['Supervisor/a CRA',55.37,null],['Contador/a-Pagador/a',38.74,1.06],['Vigilante Transporte-Conductor',null,1.36],['Vigilante Transporte',null,1.27]];
+function setAnioTabla(a){ANIO_TABLA=+a;document.querySelectorAll('#anioSeg button').forEach(function(b){b.classList.toggle('on',+b.dataset.a===ANIO_TABLA)});document.getElementById('anioNota').textContent=ANIO_TABLA===2026?'Tabla oficial 2026 del BOE.':('Importes '+ANIO_TABLA+' calculados aplicando la subida pactada del art. 47 sobre la tabla oficial de 2026 (factor ×'+FACTOR[ANIO_TABLA].toFixed(4).replace('.',',')+'). La cláusula de garantía IPC puede revisarlos.');renderTabla();renderQuin()}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function renderTabla(){
+ var q=norm((document.getElementById('buscaCat').value||'').trim());var f=FACTOR[ANIO_TABLA];var html='',count=0;
+ TABLA.forEach(function(gr){
+  var rows=gr.rows.filter(function(r){return !q||norm(r[0]).indexOf(q)>=0||norm(gr.g).indexOf(q)>=0});
+  if(!rows.length)return;
+  html+='<details class="grp"'+(q||gr.g.indexOf('mecánico')>=0?' open':'')+'><summary>'+gr.g+' · '+rows.length+'</summary>';
+  rows.forEach(function(r){count++;var extra=(r[6]-r[4]-r[5])*f;var mine=r[0].indexOf('Revisor')===0;
+   html+='<div class="catrow"><b>'+r[0]+(mine?' ⭐ tu categoría':'')+'</b><div class="nums"><span>Base '+fmt2(r[1]*f)+'</span>'+(r[2]?'<span>Peligrosidad '+fmt2(r[2]*f)+'</span>':'')+(r[3]?'<span>Actividad '+fmt2(r[3]*f)+'</span>':'')+'<span>Transporte '+fmt2(r[4]*f)+'</span>'+(r[5]?'<span>Vestuario '+fmt2(r[5]*f)+'</span>':'')+'<span class="hl">Mes '+fmt2(r[6]*f)+'</span><span class="hl">Año '+fmt2(r[7]*f)+'</span><span>Paga extra '+fmt2(extra)+'</span></div></div>'});
+  html+='</details>'});
+ document.getElementById('tablaWrap').innerHTML=html||'<p class="mut">Sin resultados para esa búsqueda.</p>';
+}
+function renderQuin(){var f=FACTOR[ANIO_TABLA];document.getElementById('quinWrap').innerHTML=QUIN.map(function(x){return '<div class="row"><span>'+x[0]+'</span><b>'+(x[1]?fmt2(x[1]*f)+' /mes':'—')+(x[2]?' · noct. '+fmt2(x[2]*f)+' /h':'')+'</b></div>'}).join('')}
+
 /* init */
 var catSel=document.getElementById('cat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CATS[k].n;catSel.appendChild(o)});catSel.value='revisor';
 var pfSel=document.getElementById('pfCat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CATS[k].n;pfSel.appendChild(o)});pfSel.value='revisor';
 var comSel=document.getElementById('comunidad');Object.keys(COMS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=COMS[k];comSel.appendChild(o)});comSel.value='madrid';
 document.getElementById('chips').innerHTML=CODS.map(function(c){return '<button class="chip" data-c="'+c[0]+'" onclick="setCode(\''+c[0]+'\',\''+c[1]+'\',\''+c[2]+'\')">'+c[0]+' · '+c[1]+'–'+c[2]+'</button>'}).join('');
 document.getElementById('listaCodigos').innerHTML=CODS.map(function(c){return '<div class="row"><span><b>'+c[0]+'</b></span><span>'+c[1]+' – '+c[2]+'</span></div>'}).join('');
-setPagas(14,true);applyCat(false);calc();renderCal();renderNominas();
+setPagas(14,true);applyCat(false);calc();renderCal();renderNominas();renderTabla();renderQuin();
 </script>
 </body>
 </html>

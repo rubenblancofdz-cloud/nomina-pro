@@ -25,7 +25,11 @@ Calculadora de nómina española para móvil y escritorio, con calendario de tur
 ## Archivos
 
 - `nomina-pro-movil.html`: la app completa en un solo archivo HTML. Ábrelo en cualquier navegador, en el móvil o en el PC, sin servidor ni conexión.
-- `nomina-pro-1.1.apk`: app Android (paquete `es.nominapro.app`, versión 1.1). Instálala en el móvil permitiendo instalar desde el archivo. Es una versión firmada con clave de prueba, para instalar directamente, no para Google Play.
+- `nomina-pro-1.2.apk`: app Android (paquete `es.nominapro.app`, versión 1.2). Instálala en el móvil permitiendo instalar desde el archivo. Es una versión firmada con clave de prueba, para instalar directamente, no para Google Play. Actualiza la 1.1 sin desinstalar, con la misma firma.
+
+## Novedades v1.2
+
+- Apartado Convenio: Convenio Colectivo Estatal de Empresas de Seguridad 2026-2030 (BOE-A-2026-8569), el que aplica Securitas Seguridad España, con tablas salariales 2026-2030 de las 64 categorías, pluses, quinquenios y nocturnidad. El apartado es un resumen fiel por artículos, con enlace al PDF oficial del BOE para el texto completo.
 
 ## Datos
 
